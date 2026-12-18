@@ -27,7 +27,7 @@ def revisar_acceso():
         return
     intento = st.text_input("🔒 Contraseña del panel", type="password")
     if intento:
-                if hmac.compare_digest(intento.encode("utf-8"), clave.encode("utf-8")):
+        if hmac.compare_digest(intento.encode("utf-8"), clave.encode("utf-8")):
             st.session_state["acceso_ok"] = True
             st.rerun()
         st.error("Contraseña incorrecta.")
